@@ -1,0 +1,117 @@
+-- AUTO KILL NPC (GAME RIÊNG) - OPTIMIZED
+
+local Players = game:GetService("Players")
+
+local RunService = game:GetService("RunService")
+
+local DAMAGE = 20
+
+local RANGE = 7
+
+local HIT_COOLDOWN = 0.5
+
+local lastHit = {}
+
+local function nearestDummy(root)
+
+	local best, bestDist = nil, RANGE	for _, npc in ipairs(workspace:GetChildren()) do
+
+		if npc.Name == "Dummy" then
+
+			local hum = npc:FindFirstChildOfClass("Humanoid")
+
+			local hrp = npc:FindFirstChild("HumanoidRootPart")
+
+			if hum and hrp and hum.Health > 0 then
+
+				local d = (root.Position - hrp.Position).Magnitude
+
+				if d < bestDist then
+
+					bestDist = d
+
+					best = npc
+
+				end
+
+			end
+
+		end
+
+	end
+
+	return best
+
+end
+
+RunService.Heartbeat:Connect(function(dt)
+
+	for _, plr in ipairs(Players:GetPlayers()) do
+
+		local char = plr.Character
+
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+
+		if hum and root then
+
+			lastHit[plr] = (lastHit[plr] or 0) - dt
+
+			if lastHit[plr] <= 0 then
+
+				local target = nearestDummy(root)
+
+				if target then
+
+					target.Humanoid:TakeDamage(DAMAGE)
+
+					lastHit[plr] = HIT_COOLDOWN
+
+				end
+
+			end
+
+		end
+
+	end
+
+end)
+-- ANTI-CHEAT (PHÒNG THỦ)
+
+local Players = game:GetService("Players")
+
+local MAX_SPEED = 60
+
+local MAX_JUMP = 120
+
+local MAX_TELEPORT = 80
+
+Players.PlayerAdded:Connect(function(plr)
+
+	plr.CharacterAdded:Connect(function(char)		local hum = char:WaitForChild("Humanoid")
+
+		local root = char:WaitForChild("HumanoidRootPart")
+
+		local lastPos = root.Position
+
+		hum:GetPropertyChanged
+        -- PLAYER AUTO (GAME RIÊNG)
+
+local player = game.Players.LocalPlayer
+
+local char = player.Character or player.CharacterAdded:Wait()
+
+local hum = char:WaitForChild("Humanoid")
+
+local root = char:WaitForChild("HumanoidRootPart")
+
+local RunService = game:GetService("RunService")
+
+-- chỉnh thông số
+
+local SPEED_ON = 40
+
+local JUMP_ON = 60
+
+local MOVE_RANGE = 60
